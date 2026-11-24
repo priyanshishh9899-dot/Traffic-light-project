@@ -9,11 +9,11 @@ module fsm(in,clk,light,rst,ld);
   always@(posedge clk) begin
     if(rst)
       count<=0;
-    else if(ld)
+    else if(ld) 
       count<=in;
-    else if(count<4'd10 && ((state==red)||(state==green))) 
+    else if(count<4'd9 && ((state==red)||(state==green))) 
       count<=count+1;
-    else if(count<4'd5 && state==yellow)
+    else if(count<4'd4 && state==yellow)
       count<=count+1;
     else
       count<=0;
@@ -27,24 +27,24 @@ module fsm(in,clk,light,rst,ld);
   end
     
   always@(*)begin
-    state<=next_state;
+    state=next_state;
     light =red;
     case(state)
       red:begin
         light=red;
-        if(count==4'd10)
+        if(count==4'd9)
           next_state=green;
           
       end
       green:begin
         light=green;
-        if(count==4'd10)
+        if(count==4'd9)
           next_state=yellow;
         
         end
       yellow:begin
         light=yellow;
-        if(count==4'd5)
+        if(count==4'd4)
           next_state=red;
           
         end
